@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bt7j3pscyn132"]
+
+[ext_resource type="Script" uid="uid://uw243hsiu645" path="res://ui/DialogurBox.gd" id="1_62fiq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ebly3"]
+bg_color = Color(0.050980393, 0.0627451, 0.09019608, 0.8745098)
+border_width_left = 4
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.78431374, 0.21568628, 0.21568628, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="DialogueBox" type="Control" unique_id=550344472]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_62fiq")
+
+[node name="BoxPanel" type="PanelContainer" parent="." unique_id=1173434040]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 240.0
+offset_top = -260.0
+offset_right = -240.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_visual_only = false
+theme_override_styles/panel = SubResource("StyleBoxFlat_ebly3")
+
+[node name="MarginContainer" type="MarginContainer" parent="BoxPanel" unique_id=1489167910]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 22
+
+[node name="VBoxContainer" type="VBoxContainer" parent="BoxPanel/MarginContainer" unique_id=1558115383]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SpeakerLabel" type="Label" parent="BoxPanel/MarginContainer/VBoxContainer" unique_id=743257932]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "RED"
+
+[node name="BodyText" type="RichTextLabel" parent="BoxPanel/MarginContainer/VBoxContainer" unique_id=1949893315]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.91764706, 0.9254902, 0.9372549, 1)
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+scroll_active = false

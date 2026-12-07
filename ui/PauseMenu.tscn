@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://1ge1rjxr2ceu"]
+
+[ext_resource type="Script" uid="uid://ca3r8p6necfns" path="res://ui/PauseMenu.gd" id="1_c7v6e"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=2127575002]
+process_mode = 3
+layer = 50
+script = ExtResource("1_c7v6e")
+
+[node name="DimBackdrop" type="ColorRect" parent="." unique_id=2120579690]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02745098, 0.03529412, 0.05490196, 0.8)
+
+[node name="CenterPanel" type="PanelContainer" parent="DimBackdrop" unique_id=940184446]
+custom_minimum_size = Vector2(820, 620)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="DimBackdrop/CenterPanel" unique_id=1232043538]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DimBackdrop/CenterPanel/MarginContainer" unique_id=1558291673]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="HeaderLabel" type="Label" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer" unique_id=1129853049]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="SettingsTabs" type="TabContainer" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer" unique_id=2073919793]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Text & Box" type="VBoxContainer" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs" unique_id=1910526072]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="InstantCheck" type="CheckButton" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=2121993508]
+layout_mode = 2
+text = "Instant Text Reveal"
+
+[node name="Text Speed" type="Label" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=1571393724]
+layout_mode = 2
+text = "Text Speed"
+
+[node name="SpeedSlider" type="HSlider" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=523616286]
+layout_mode = 2
+
+[node name="Dialogue Text Size" type="Label" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=765748827]
+layout_mode = 2
+text = "Dialogue Text Size"
+
+[node name="BodySizeSlider" type="HSlider" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=357909115]
+layout_mode = 2
+
+[node name="Speaker Size" type="Label" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=64910257]
+layout_mode = 2
+text = "Speaker Size"
+
+[node name="SpeakerSizeSlider" type="HSlider" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=551689121]
+layout_mode = 2
+
+[node name="Textbox Transparency" type="Label" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=1181908337]
+layout_mode = 2
+text = "Textbox Transparency"
+
+[node name="OpacitySlider" type="HSlider" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=641585202]
+layout_mode = 2
+
+[node name="DialogueBox Width" type="Label" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=1208479427]
+layout_mode = 2
+text = "Dialoguebox Width"
+
+[node name="WidthSlider" type="HSlider" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=977764074]
+layout_mode = 2
+
+[node name="DialogueBox Height" type="Label" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=1947810621]
+layout_mode = 2
+text = "Dialoguebox Height"
+
+[node name="HeightSlider" type="HSlider" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Text & Box" unique_id=498038133]
+layout_mode = 2
+
+[node name="Visual FX" type="VBoxContainer" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs" unique_id=1818070848]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="MasterFXCheck" type="CheckButton" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Visual FX" unique_id=1939949400]
+layout_mode = 2
+text = "Master Visual FX (Low-End Mode Toggle)"
+
+[node name="WeatherFXCheck" type="CheckButton" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Visual FX" unique_id=1889734437]
+layout_mode = 2
+text = "Rain & Lightning Shaders"
+
+[node name="ParallaxFXCheck" type="CheckButton" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Visual FX" unique_id=278364601]
+layout_mode = 2
+text = "2.5D Mouse Depth Parallax"
+
+[node name="ShakeFXCheck" type="CheckButton" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Visual FX" unique_id=986419914]
+layout_mode = 2
+text = "Camera Shake & Handheld Sway"
+
+[node name="PostFXCheck" type="CheckButton" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/SettingsTabs/Visual FX" unique_id=1349478688]
+layout_mode = 2
+text = "Cinematic Color & Impact Shaders"
+
+[node name="ButtonRow" type="HBoxContainer" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer" unique_id=460329498]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="ResetButton" type="Button" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/ButtonRow" unique_id=1306011208]
+layout_mode = 2
+text = "Reset UI Defaults"
+
+[node name="ResumeButton" type="Button" parent="DimBackdrop/CenterPanel/MarginContainer/VBoxContainer/ButtonRow" unique_id=2142856673]
+layout_mode = 2
+text = "Resume [ESC]"

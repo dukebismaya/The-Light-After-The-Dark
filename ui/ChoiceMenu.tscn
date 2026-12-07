@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bmsv1vti1hcjw"]
+
+[ext_resource type="Script" uid="uid://crhcu54car3hg" path="res://ui/ChoiceMenu.gd" id="1_t3fox"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8qgll"]
+bg_color = Color(0.078431375, 0.09411765, 0.14117648, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t3fox"]
+bg_color = Color(0.8784314, 0.20784314, 0.20784314, 1)
+
+[node name="ChoiceMenu" type="Control" unique_id=350584450]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_t3fox")
+
+[node name="CenterStack" type="VBoxContainer" parent="." unique_id=177857193]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -140.0
+offset_right = 440.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="TimerBar" type="ProgressBar" parent="CenterStack" unique_id=704156948]
+custom_minimum_size = Vector2(880, 10)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_8qgll")
+theme_override_styles/fill = SubResource("StyleBoxFlat_t3fox")
+show_percentage = false
+
+[node name="ButtonList" type="VBoxContainer" parent="CenterStack" unique_id=1069973080]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12

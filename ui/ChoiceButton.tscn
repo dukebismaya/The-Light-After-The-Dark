@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cu6e4mwy6hn6g"]
+
+[ext_resource type="Script" uid="uid://1v6mu0x178m6" path="res://ui/ChoiceButton.gd" id="1_du06w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21fsq"]
+bg_color = Color(0.050980393, 0.0627451, 0.09019608, 0.9019608)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_du06w"]
+bg_color = Color(0.050980393, 0.0627451, 0.09019608, 0.9019608)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5h7aq"]
+bg_color = Color(0.050980393, 0.0627451, 0.09019608, 0.9019608)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="ChoiceButton" type="Button" unique_id=247045205]
+custom_minimum_size = Vector2(880, 68)
+offset_right = 8.0
+offset_bottom = 8.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_21fsq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_du06w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5h7aq")
+script = ExtResource("1_du06w")
+
+[node name="AccentStrip" type="ColorRect" parent="." unique_id=1040785137]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 6.0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1194379386]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_right = 22
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=322326262]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="ToneIcon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1417798631]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyHint" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1444931085]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "[1]"
+
+[node name="ChoiceLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1800790272]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
