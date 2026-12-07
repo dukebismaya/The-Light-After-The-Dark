@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://jccn8senwm65"]
+
+[ext_resource type="Script" uid="uid://bs4tt13uwl35i" path="res://scenes/Main.gd" id="1_jlsqs"]
+[ext_resource type="Script" uid="uid://byndwwywojttu" path="res://systems/ParralaxRig.gd" id="1_rarhs"]
+[ext_resource type="Script" uid="uid://d4bkewiixb8d0" path="res://systems/CameraRig.gd" id="1_rvslj"]
+[ext_resource type="Texture2D" uid="uid://ym3x4rgwgbo0" path="res://assets/art/alley_fight.png" id="2_0bbpv"]
+[ext_resource type="Shader" uid="uid://bvfvm864sha0s" path="res://shaders/rain_alley.gdshader" id="5_c01mt"]
+[ext_resource type="Script" uid="uid://8rpcmquh3u4w" path="res://ui/LetterBox.gd" id="6_c01mt"]
+[ext_resource type="Script" uid="uid://bc2xequrggnr0" path="res://systems/WeatherFX.gd" id="6_nxtc6"]
+[ext_resource type="PackedScene" uid="uid://bt7j3pscyn132" path="res://ui/DialogueBox.tscn" id="7_nxtc6"]
+[ext_resource type="PackedScene" uid="uid://bmsv1vti1hcjw" path="res://ui/ChoiceMenu.tscn" id="9_lhr70"]
+[ext_resource type="PackedScene" uid="uid://1ge1rjxr2ceu" path="res://ui/PauseMenu.tscn" id="9_q8u5g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ccamm"]
+shader = ExtResource("5_c01mt")
+shader_parameter/u_rain_intensity = 0.8
+shader_parameter/u_slant = -0.18
+shader_parameter/u_speed = 2.6
+shader_parameter/u_lightning = 0.0
+shader_parameter/u_rain_color = Color(0.74, 0.84, 0.96, 0.55)
+
+[node name="Main" type="Node" unique_id=69157162]
+script = ExtResource("1_jlsqs")
+
+[node name="StageRoot" type="Node2D" parent="." unique_id=1941643243]
+script = ExtResource("1_rarhs")
+
+[node name="Camera2D" type="Camera2D" parent="StageRoot" unique_id=761430915]
+position = Vector2(960, 540)
+script = ExtResource("1_rvslj")
+
+[node name="TestBackdrop" type="ColorRect" parent="StageRoot" unique_id=415956284]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.07058824, 0.08627451, 0.13333334, 1)
+
+[node name="BackgroundPlane" type="Node2D" parent="StageRoot" unique_id=680086850]
+
+[node name="TestArt" type="TextureRect" parent="StageRoot/BackgroundPlane" unique_id=2079006346]
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(1.05, 1.05)
+pivot_offset = Vector2(960, 540)
+mouse_filter = 2
+texture = ExtResource("2_0bbpv")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CGPlane" type="Node2D" parent="StageRoot" unique_id=356749913]
+
+[node name="CharacterPlane" type="Node2D" parent="StageRoot" unique_id=1058771329]
+
+[node name="TestChar" type="Sprite2D" parent="StageRoot/CharacterPlane" unique_id=890311021]
+position = Vector2(960, 540)
+scale = Vector2(2, 2)
+
+[node name="ForegroundFXPlane" type="Node2D" parent="StageRoot" unique_id=1586036695]
+
+[node name="WeatherRect" type="ColorRect" parent="StageRoot/ForegroundFXPlane" unique_id=1640922212]
+material = SubResource("ShaderMaterial_ccamm")
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(1.06, 1.06)
+pivot_offset = Vector2(960, 540)
+mouse_filter = 2
+script = ExtResource("6_nxtc6")
+
+[node name="LetterboxLayer" type="CanvasLayer" parent="." unique_id=557624188]
+layer = 20
+script = ExtResource("6_c01mt")
+
+[node name="TopBar" type="ColorRect" parent="LetterboxLayer" unique_id=638962589]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BottomBar" type="ColorRect" parent="LetterboxLayer" unique_id=1034874783]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=1522058420]
+layer = 30
+
+[node name="DialogueBox" parent="UILayer" unique_id=550344472 instance=ExtResource("7_nxtc6")]
+
+[node name="ChoiceMenu" parent="UILayer" unique_id=350584450 instance=ExtResource("9_lhr70")]
+
+[node name="CaptionLayer" type="CanvasLayer" parent="." unique_id=1613792248]
+layer = 40
+
+[node name="FlashRect" type="ColorRect" parent="CaptionLayer" unique_id=599385295]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="PauseMenu" parent="." unique_id=2127575002 instance=ExtResource("9_q8u5g")]
