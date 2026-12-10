@@ -3,21 +3,42 @@
 [ext_resource type="Script" uid="uid://bs4tt13uwl35i" path="res://scenes/Main.gd" id="1_jlsqs"]
 [ext_resource type="Script" uid="uid://byndwwywojttu" path="res://systems/ParralaxRig.gd" id="1_rarhs"]
 [ext_resource type="Script" uid="uid://d4bkewiixb8d0" path="res://systems/CameraRig.gd" id="1_rvslj"]
-[ext_resource type="Texture2D" uid="uid://ym3x4rgwgbo0" path="res://assets/art/alley_fight.png" id="2_0bbpv"]
+[ext_resource type="Texture2D" path="res://assets/art/bg/BG_01_ALLEYWAY_EMPTY.png" id="2_0bbpv"]
 [ext_resource type="Shader" uid="uid://bvfvm864sha0s" path="res://shaders/rain_alley.gdshader" id="5_c01mt"]
 [ext_resource type="Script" uid="uid://8rpcmquh3u4w" path="res://ui/LetterBox.gd" id="6_c01mt"]
 [ext_resource type="Script" uid="uid://bc2xequrggnr0" path="res://systems/WeatherFX.gd" id="6_nxtc6"]
 [ext_resource type="PackedScene" uid="uid://bt7j3pscyn132" path="res://ui/DialogueBox.tscn" id="7_nxtc6"]
 [ext_resource type="PackedScene" uid="uid://bmsv1vti1hcjw" path="res://ui/ChoiceMenu.tscn" id="9_lhr70"]
 [ext_resource type="PackedScene" uid="uid://1ge1rjxr2ceu" path="res://ui/PauseMenu.tscn" id="9_q8u5g"]
+[ext_resource type="Script" path="res://systems/PostProcessFX.gd" id="10_postfx"]
+[ext_resource type="Script" path="res://systems/ImpactVFX.gd" id="11_vfx"]
+[ext_resource type="PackedScene" path="res://ui/CombatHUD.tscn" id="12_combat"]
+[ext_resource type="PackedScene" path="res://ui/TitleScreen.tscn" id="13_title"]
+[ext_resource type="PackedScene" path="res://ui/KineticCaption.tscn" id="14_caption"]
+[ext_resource type="PackedScene" path="res://ui/NamePromptModal.tscn" id="15_name"]
+[ext_resource type="Script" path="res://systems/CharacterStage.gd" id="16_chars"]
+[ext_resource type="Script" path="res://systems/VideoCutscenePlayer.gd" id="17_vid"]
+[ext_resource type="PackedScene" path="res://ui/GameOverScreen.tscn" id="18_go"]
+[ext_resource type="PackedScene" path="res://ui/SettingsMenu.tscn" id="19_settings"]
+[ext_resource type="Shader" path="res://shaders/living_cg.gdshader" id="20_living"]
+[ext_resource type="Script" path="res://systems/BloodOverlay.gd" id="21_blood"]
+[ext_resource type="PackedScene" path="res://ui/PrologueEndScreen.tscn" id="22_end"]
+[ext_resource type="PackedScene" path="res://ui/ConfirmModal.tscn" id="23_confirm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_living"]
+shader = ExtResource("20_living")
+shader_parameter/u_mode = 1
+shader_parameter/u_intensity = 0.85
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ccamm"]
 shader = ExtResource("5_c01mt")
-shader_parameter/u_rain_intensity = 0.8
-shader_parameter/u_slant = -0.18
-shader_parameter/u_speed = 2.6
+shader_parameter/u_rain_intensity = 0.85
+shader_parameter/u_slant = -0.2
+shader_parameter/u_speed = 2.8
 shader_parameter/u_lightning = 0.0
-shader_parameter/u_rain_color = Color(0.74, 0.84, 0.96, 0.55)
+shader_parameter/u_mist_intensity = 0.25
+shader_parameter/u_rain_color = Color(0.76, 0.86, 0.98, 0.58)
+shader_parameter/u_ambient_tint = Color(0.95, 0.58, 0.24, 0.14)
 
 [node name="Main" type="Node" unique_id=69157162]
 script = ExtResource("1_jlsqs")
@@ -33,14 +54,15 @@ script = ExtResource("1_rvslj")
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
-color = Color(0.07058824, 0.08627451, 0.13333334, 1)
+color = Color(0.02, 0.025, 0.04, 1)
 
 [node name="BackgroundPlane" type="Node2D" parent="StageRoot" unique_id=680086850]
 
 [node name="TestArt" type="TextureRect" parent="StageRoot/BackgroundPlane" unique_id=2079006346]
+material = SubResource("ShaderMaterial_living")
 offset_right = 1920.0
 offset_bottom = 1080.0
-scale = Vector2(1.05, 1.05)
+scale = Vector2(1.06, 1.06)
 pivot_offset = Vector2(960, 540)
 mouse_filter = 2
 texture = ExtResource("2_0bbpv")
@@ -49,11 +71,19 @@ stretch_mode = 6
 
 [node name="CGPlane" type="Node2D" parent="StageRoot" unique_id=356749913]
 
-[node name="CharacterPlane" type="Node2D" parent="StageRoot" unique_id=1058771329]
+[node name="CGArt" type="TextureRect" parent="StageRoot/CGPlane"]
+visible = false
+material = SubResource("ShaderMaterial_living")
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(1.05, 1.05)
+pivot_offset = Vector2(960, 540)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
 
-[node name="TestChar" type="Sprite2D" parent="StageRoot/CharacterPlane" unique_id=890311021]
-position = Vector2(960, 540)
-scale = Vector2(2, 2)
+[node name="CharacterPlane" type="Node2D" parent="StageRoot" unique_id=1058771329]
+script = ExtResource("16_chars")
 
 [node name="ForegroundFXPlane" type="Node2D" parent="StageRoot" unique_id=1586036695]
 
@@ -61,10 +91,38 @@ scale = Vector2(2, 2)
 material = SubResource("ShaderMaterial_ccamm")
 offset_right = 1920.0
 offset_bottom = 1080.0
-scale = Vector2(1.06, 1.06)
+scale = Vector2(1.08, 1.08)
 pivot_offset = Vector2(960, 540)
 mouse_filter = 2
 script = ExtResource("6_nxtc6")
+
+[node name="ImpactVFX" type="Node2D" parent="StageRoot/ForegroundFXPlane"]
+script = ExtResource("11_vfx")
+
+[node name="VideoLayer" type="CanvasLayer" parent="."]
+layer = 12
+
+[node name="VideoCutscenePlayer" type="Control" parent="VideoLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("17_vid")
+
+[node name="PostFXLayer" type="CanvasLayer" parent="."]
+layer = 15
+
+[node name="PostFXRect" type="ColorRect" parent="PostFXLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("10_postfx")
 
 [node name="LetterboxLayer" type="CanvasLayer" parent="." unique_id=557624188]
 layer = 20
@@ -90,12 +148,63 @@ color = Color(0, 0, 0, 1)
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1522058420]
 layer = 30
 
+[node name="CombatHUD" parent="UILayer" instance=ExtResource("12_combat")]
+
 [node name="DialogueBox" parent="UILayer" unique_id=550344472 instance=ExtResource("7_nxtc6")]
 
 [node name="ChoiceMenu" parent="UILayer" unique_id=350584450 instance=ExtResource("9_lhr70")]
 
+[node name="NamePromptModal" parent="UILayer" instance=ExtResource("15_name")]
+
+[node name="TitleScreen" parent="UILayer" instance=ExtResource("13_title")]
+
 [node name="CaptionLayer" type="CanvasLayer" parent="." unique_id=1613792248]
 layer = 40
+
+[node name="BlackCurtain" type="ColorRect" parent="CaptionLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="BloodOverlay" type="Control" parent="CaptionLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("21_blood")
+
+[node name="CenterQuoteLabel" type="Label" parent="CaptionLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -740.0
+offset_top = -120.0
+offset_right = 740.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.90, 0.86, 1)
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="KineticCaption" parent="CaptionLayer" instance=ExtResource("14_caption")]
+
+[node name="GameOverScreen" parent="CaptionLayer" instance=ExtResource("18_go")]
+
+[node name="PrologueEndScreen" parent="CaptionLayer" instance=ExtResource("22_end")]
 
 [node name="FlashRect" type="ColorRect" parent="CaptionLayer" unique_id=599385295]
 anchors_preset = 15
@@ -107,3 +216,7 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
 [node name="PauseMenu" parent="." unique_id=2127575002 instance=ExtResource("9_q8u5g")]
+
+[node name="SettingsMenu" parent="." instance=ExtResource("19_settings")]
+
+[node name="ConfirmModal" parent="." instance=ExtResource("23_confirm")]
