@@ -1,0 +1,166 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/splash_sequence.gd" id="1_script"]
+[ext_resource type="VideoStream" path="res://assets/video/vid_00_blackglass_intro.ogv" id="2_video"]
+[ext_resource type="Texture2D" path="res://assets/art/bg/BG_01_ALLEYWAY_EMPTY.png" id="3_alley"]
+[ext_resource type="Shader" path="res://shaders/splash_atmosphere.gdshader" id="4_atmo"]
+[ext_resource type="Texture2D" path="res://assets/art/ui_icons/logo_game_title.png" id="5_logo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_atmo"]
+shader = ExtResource("4_atmo")
+shader_parameter/u_vignette_strength = 0.62
+shader_parameter/u_grain_intensity = 0.03
+
+[node name="SplashSequence" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="BgBlack" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="StudioIntroVideo" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_video")
+expand = true
+
+[node name="GameBootContainer" type="Control" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AlleyBackdrop" type="TextureRect" parent="GameBootContainer"]
+modulate = Color(0.415686, 0.427451, 0.470588, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_alley")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AtmosphereShaderOverlay" type="ColorRect" parent="GameBootContainer"]
+material = SubResource("ShaderMaterial_atmo")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CenterBlock" type="VBoxContainer" parent="GameBootContainer"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -220.0
+offset_right = 420.0
+offset_bottom = 186.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="GameLogo" type="TextureRect" parent="GameBootContainer/CenterBlock"]
+custom_minimum_size = Vector2(720, 320)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("5_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StudioCredit" type="Label" parent="GameBootContainer/CenterBlock"]
+layout_mode = 2
+text = "BLACKGLASS STUDIO INTERACTIVE  •  A BISMAYA ORIGINAL"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Tagline" type="Label" parent="GameBootContainer/CenterBlock"]
+modulate = Color(1, 1, 1, 0.85)
+layout_mode = 2
+text = "Some fractures let the light in."
+horizontal_alignment = 1
+
+[node name="LoadingBlock" type="VBoxContainer" parent="GameBootContainer"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -178.0
+offset_right = 230.0
+offset_bottom = -138.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="LoadingLabel" type="Label" parent="GameBootContainer/LoadingBlock"]
+layout_mode = 2
+text = "LOADING"
+horizontal_alignment = 1
+
+[node name="LoadingBar" type="ProgressBar" parent="GameBootContainer/LoadingBlock"]
+custom_minimum_size = Vector2(460, 3)
+layout_mode = 2
+show_percentage = false
+
+[node name="LetterboxLayer" type="CanvasLayer" parent="."]
+layer = 10
+visible = false
+
+[node name="TopBar" type="ColorRect" parent="LetterboxLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+anchor_bottom = 0.11
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BottomBar" type="ColorRect" parent="LetterboxLayer"]
+anchors_preset = 12
+anchor_top = 0.89
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="FadeCurtain" type="ColorRect" parent="."]
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
