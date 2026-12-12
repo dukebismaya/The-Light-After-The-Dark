@@ -17,6 +17,7 @@ enum RainDirection {
 		_apply_rain_slant()
 
 var _lightning_tween: Tween
+var _rain_tween: Tween
 
 
 func _ready() -> void:
@@ -59,10 +60,34 @@ func trigger_lightning() -> void:
 	_lightning_tween.tween_property(mat, "shader_parameter/u_lightning", 0.0, 0.35)
 
 
-# Temporary test hooks (1 = Lightning, 2 = Toggle FX)
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("choice_1"):
-		trigger_lightning()
-	elif event.is_action_pressed("choice_2"):
-		GameState.enable_fx = not GameState.enable_fx
-		print("FX Enabled: ", GameState.enable_fx)
+func set_rain_intensity(intensity: float, duration: float = 0.6) -> void:
+	var mat: ShaderMaterial = material as ShaderMaterial
+	if mat == null:
+		return
+	var clamped: float = clampf(intensity, 0.0, 1.0)
+	if _rain_tween != null and _rain_tween.is_running():
+		_rain_tween.kill()
+	if duration <= 0.0:
+		mat.set_shader_parameter("u_rain_intensity", clamped)
+		if clamped <= 0.01:
+			visible = false
+		elif GameState.is_weather_active():
+			visible = true
+		return
+
+	if clamped > 0.01 and GameState.is_weather_active():
+		visible = true
+	_rain_tween = create_tween()
+	_rain_tween.tween_property(mat, "shader_parameter/u_rain_intensity", clamped, duration)
+	if clamped <= 0.01:
+		_rain_tween.finished.connect(func() -> void: visible = false)
+
+
+func reset_weather() -> void:
+	if _lightning_tween != null and _lightning_tween.is_running():
+		_lightning_tween.kill()
+	if _rain_tween != null and _rain_tween.is_running():
+		_rain_tween.kill()
+	var mat: ShaderMaterial = material as ShaderMaterial
+	if mat != null:
+		mat.set_shader_parameter("u_lightning", 0.0)
