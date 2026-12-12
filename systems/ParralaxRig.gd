@@ -17,7 +17,11 @@ const SMOOTH_SPEED: float = 10.5
 var _current_ratio: Vector2 = Vector2.ZERO;
 
 func _ready() -> void:
-	GameState.fx_toggled.connect(set_parallax_enabled)
+	GameState.fx_toggled.connect(_on_fx_toggled)
+	set_parallax_enabled(GameState.is_parallax_active())
+
+
+func _on_fx_toggled(_enabled: bool) -> void:
 	set_parallax_enabled(GameState.is_parallax_active())
 
 func _process(delta: float) -> void:
