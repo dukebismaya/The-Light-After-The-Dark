@@ -100,6 +100,43 @@ func shake_light() -> void:
 func shake_heavy() -> void:
 	add_trauma(0.95)
 
+
+func shake_violent(peak_trauma: float = 1.42, zoom_kick: float = 0.045) -> void:
+	if not GameState.is_shake_active():
+		return
+	_trauma = maxf(_trauma, minf(1.5, peak_trauma))
+	set_process(true)
+	var base_zoom: Vector2 = zoom
+	zoom = base_zoom + Vector2(zoom_kick, zoom_kick)
+	var ztw: Tween = create_tween()
+	ztw.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	ztw.tween_property(self, "zoom", base_zoom, 0.18)
+
+
+func reset_immediately() -> void:
+	if _profile_tween != null and _profile_tween.is_running():
+		_profile_tween.kill()
+	_trauma = 0.0
+	_base_rotation = 0.0
+	_sway_time = 0.0
+	_current_profile = Profile.NEUTRAL
+	_in_hit_stop = false
+	Engine.time_scale = 1.0
+	offset = Vector2.ZERO
+	rotation = 0.0
+	zoom = Vector2.ONE
+	set_process(false)
+
+
+func punch_recoil(dir: Vector2, strength: float = 28.0) -> void:
+	if not GameState.is_shake_active():
+		return
+	var impulse: Vector2 = dir.normalized() * strength
+	offset += impulse
+	var tw: Tween = create_tween()
+	tw.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "offset", Vector2.ZERO, 0.20)
+
 func trigger_hit_stop(duration: float = 0.08, flash_rect: ColorRect = null, flash_color: Color = Color(1.0, 0.92, 0.92, 0.7)) -> void:
 	if _in_hit_stop:
 		return
