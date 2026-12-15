@@ -3,34 +3,20 @@
 [ext_resource type="Script" uid="uid://1v6mu0x178m6" path="res://ui/ChoiceButton.gd" id="1_du06w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21fsq"]
-bg_color = Color(0.050980393, 0.0627451, 0.09019608, 0.9019608)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_du06w"]
-bg_color = Color(0.050980393, 0.0627451, 0.09019608, 0.9019608)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5h7aq"]
-bg_color = Color(0.050980393, 0.0627451, 0.09019608, 0.9019608)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+bg_color = Color(0.042, 0.052, 0.082, 0.92)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="ChoiceButton" type="Button" unique_id=247045205]
-custom_minimum_size = Vector2(880, 68)
-offset_right = 8.0
-offset_bottom = 8.0
+custom_minimum_size = Vector2(920, 74)
+offset_right = 920.0
+offset_bottom = 74.0
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_21fsq")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_du06w")
-theme_override_styles/hover = SubResource("StyleBoxFlat_5h7aq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_21fsq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_21fsq")
 script = ExtResource("1_du06w")
 
 [node name="AccentStrip" type="ColorRect" parent="." unique_id=1040785137]
@@ -40,6 +26,7 @@ anchor_bottom = 1.0
 offset_right = 6.0
 grow_vertical = 2
 mouse_filter = 2
+color = Color(0.878, 0.208, 0.208, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1194379386]
 layout_mode = 1
@@ -49,8 +36,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 22
-theme_override_constants/margin_right = 22
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_right = 24
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=322326262]
 layout_mode = 2
@@ -58,16 +45,25 @@ mouse_filter = 2
 theme_override_constants/separation = 16
 
 [node name="ToneIcon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1417798631]
-custom_minimum_size = Vector2(34, 34)
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
 [node name="KeyHint" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1444931085]
+custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 19
 text = "[1]"
+horizontal_alignment = 1
+
+[node name="ToneTag" type="Label" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "BRUTAL"
 
 [node name="ChoiceLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1800790272]
 layout_mode = 2
